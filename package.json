@@ -1,10 +1,12 @@
 {
   "name": "praktik-p14-mini",
   "version": "1.0.0",
-  "description": "Pipeline CI paling sederhana: test fungsi IPK dan batas SKS dengan test runner bawaan Node.js",
+  "description": "Mini CI project untuk pengujian perhitungan IPK",
+  "main": "src/ipk.js",
   "scripts": {
-    "test": "node --test",
-    "test:ci": "mkdir -p hasil && node --test --test-reporter=spec --test-reporter-destination=stdout --test-reporter=junit --test-reporter-destination=hasil/junit.xml"
+    "test": "node --test"
   },
-  "engines": { "node": ">=22" }
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
 }
