@@ -1,6 +1,6 @@
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
-const { hitungIPK, predikatIPK } = require('./ipk');
+const { hitungIPK, predikatIPK } = require('../ipk');
 
 describe('Pengujian modul IPK', () => {
   it('menghitung IPK dengan benar dan menentukan predikat', () => {
