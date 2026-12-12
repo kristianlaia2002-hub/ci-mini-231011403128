@@ -1,38 +1,22 @@
-function hitungIPK(matkulList) {
-  if (!Array.isArray(matkulList) || matkulList.length === 0) {
-    return 0;
-  }
+const { describe, it } = require('node:test');
+const assert = require('node:assert/strict');
+const { hitungIPK, predikatIPK } = require('./ipk');
 
-  let totalBobotSks = 0;
-  let totalSks = 0;
+describe('Pengujian modul IPK', () => {
+  it('menghitung IPK dengan benar dan menentukan predikat', () => {
+    const dataNilai = [
+      { matkul: 'Pemrograman Web', sks: 3, nilai: 4.0 },
+      { matkul: 'Rekayasa Perangkat Lunak', sks: 3, nilai: 3.5 },
+      { matkul: 'Basis Data', sks: 2, nilai: 3.0 },
+    ];
 
-  for (const item of matkulList) {
-    const sks = Number(item.sks);
-    const nilai = Number(item.nilai);
+    const ipk = hitungIPK(dataNilai);
+    assert.equal(ipk, 3.56);
+    assert.equal(predikatIPK(ipk), 'Cum Laude');
+  });
 
-    if (Number.isNaN(sks) || Number.isNaN(nilai) || sks <= 0) {
-      continue;
-    }
-
-    totalBobotSks += sks * nilai;
-    totalSks += sks;
-  }
-
-  if (totalSks === 0) {
-    return 0;
-  }
-
-  return Number((totalBobotSks / totalSks).toFixed(2));
-}
-
-function predikatIPK(ipk) {
-  if (ipk >= 3.51) return 'Cum Laude';
-  if (ipk >= 3.0) return 'Sangat Memuaskan';
-  if (ipk >= 2.75) return 'Memuaskan';
-  return 'Cukup';
-}
-
-module.exports = {
-  hitungIPK,
-  predikatIPK,
-};
+  it('mengembalikan 0 jika data kosong', () => {
+    assert.equal(hitungIPK([]), 0);
+    assert.equal(predikatIPK(0), 'Cukup');
+  });
+});
