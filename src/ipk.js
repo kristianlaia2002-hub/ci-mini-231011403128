@@ -1,26 +1,38 @@
-// Fungsi akademik sederhana untuk latihan continuous testing (pertemuan 14).
-const BOBOT = { A: 4, B: 3, C: 2, D: 1, E: 0 };
-
-// nilai: [{ kode, sks, huruf }]  ->  IPK dibulatkan 2 angka di belakang koma
-function hitungIpk(nilai) {
-  if (nilai.length === 0) return 0;
-  let totalMutu = 0;
-  let totalSks = 0;
-  for (const n of nilai) {
-    totalMutu += BOBOT[n.huruf] * n.sks;
-    totalSks += n.sks;
+function hitungIPK(matkulList) {
+  if (!Array.isArray(matkulList) || matkulList.length === 0) {
+    return 0;
   }
-  const ipk = totalMutu / totalSks;
-  return Math.round(ipk * 100) / 100;
+
+  let totalBobotSks = 0;
+  let totalSks = 0;
+
+  for (const item of matkulList) {
+    const sks = Number(item.sks);
+    const nilai = Number(item.nilai);
+
+    if (Number.isNaN(sks) || Number.isNaN(nilai) || sks <= 0) {
+      continue;
+    }
+
+    totalBobotSks += sks * nilai;
+    totalSks += sks;
+  }
+
+  if (totalSks === 0) {
+    return 0;
+  }
+
+  return Number((totalBobotSks / totalSks).toFixed(2));
 }
 
-// Batas SKS semester berikutnya berdasarkan IPK (aturan contoh untuk latihan)
-function batasSks(ipk) {
-  if (ipk >= 3.0) return 24;
-  if (ipk >= 2.5) return 21;
-  if (ipk >= 2.0) return 18;
-  return 15;
+function predikatIPK(ipk) {
+  if (ipk >= 3.51) return 'Cum Laude';
+  if (ipk >= 3.0) return 'Sangat Memuaskan';
+  if (ipk >= 2.75) return 'Memuaskan';
+  return 'Cukup';
 }
 
-module.exports = { hitungIpk, batasSks };
-
+module.exports = {
+  hitungIPK,
+  predikatIPK,
+};
